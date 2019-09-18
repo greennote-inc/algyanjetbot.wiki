@@ -1,239 +1,154 @@
-This page details the hardware setup instructions for creating JetBot
-
-## Tools needed
-
-To build JetBot you'll need the following tools
-
-![Long-nose-pliers_Hakko](images/Long-nose-pliers_Hakko.jpg)![wire-stripper_hakko_30-20](images/wire-stripper_hakko_30-20.jpg)![screw-driver-set_63](images/screw-driver-set_63.jpg)![soldering-iron-station](images/soldering-iron-station.jpg)![XOOL-Tweezers](images/XOOL-Tweezers.jpg)
-
-* Pliers
-
-* Wire flush cutters/wire stripper
-* Phillips screwdriver (+ [Hex screwdriver for M2 hex socket screws](https://amzn.com/B00CP2GGBI/) )
-* Soldering iron and solder
-* (optional) [Precision Electronics Tweezers](https://amzn.to/2t4AWg7)
-
-## Assembly
-
-### Step 1 - Clean 3D printed parts
-
-<a href="images/JB3-Assy_01-1.JPG"><img src="images/JB3-Assy_01-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_01-2.JPG"><img src="images/JB3-Assy_01-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_01-3.JPG"><img src="images/JB3-Assy_01-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_01-5.JPG"><img src="images/JB3-Assy_01-5.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_01-4.JPG"><img src="images/JB3-Assy_01-4.JPG" witdh="120" height="120"></a>
-
-1. Remove support material from motor sockets using pliers
-
-2. Remove support material from all surfaces, openings and screw holes using pliers, tweezers, and/or fingernails
-3. File material from openings if they are too tight
-
-### Step 2 - Mount motors
-
-<a href="images/JB3-Assy_02-1.JPG"><img src="images/JB3-Assy_02-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_02-2.JPG"><img src="images/JB3-Assy_02-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_02-3.JPG"><img src="images/JB3-Assy_02-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_02-4.JPG"><img src="images/JB3-Assy_02-4.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_02-5.JPG"><img src="images/JB3-Assy_02-5.JPG" witdh="120" height="120"></a>
-
-1. Cut and remove the zip tie from each motor
-
-2. Tuck the wires beneath transparent band to prevent stress on solder joints
-3. Insert each motor into the 3D printed chassis
-4. Secure each motor with 2x M3x25mm screws
-
-### Step 3 - Solder motor driver
-
-<a href="images/JB3-Assy_03-1.png"><img src="images/JB3-Assy_03-1.png" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_03-2.JPG"><img src="images/JB3-Assy_03-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_03-3.JPG"><img src="images/JB3-Assy_03-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_03-4.JPG"><img src="images/JB3-Assy_03-4.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_03-5.JPG"><img src="images/JB3-Assy_03-5.JPG" witdh="120" height="120"></a>
-
-
-1. Break away 3-pin and 2-pin male headers from header link that comes with motor driver package
-
-2. Join two of the screw terminal blocks to create a 4-pin screw terminal
-3. Solder the 2-pin and 4-pin screw terminals to motor driver
-4. Solder the 2-pin and 3-pin male headers to motor driver
-
-    > Pay careful attention to the position of the 3-pin header.  It is 
-    offset by 1-pin from the corner.
-
-
-### Step 4 - Strip motor driver power cable
-
-<a href="images/JB3-Assy_04-1.JPG"><img src="images/JB3-Assy_04-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_04-2.JPG"><img src="images/JB3-Assy_04-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_04-4.JPG"><img src="images/JB3-Assy_04-4.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_04-3.JPG"><img src="images/JB3-Assy_04-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_04-5.JPG"><img src="images/JB3-Assy_04-5.JPG" witdh="120" height="120"></a>
-
-1. Select the depicted micro USB from the pack 
-
-    > Pay careful attention to the image.  The cables are not identical.  The other micro USB cable will be used to power the Jetson Nano.  Using the wrong power cable for Nano will block it's Ethernet port.
-
-2. Cut the depicted cable roughly ~20cm from the type-A terminal
-2. Strip the rubber coating ~3cm from the cut
-3. Remove the green / white wires and metal shielding.
-4. Strip the red and black wires about ~5mm from cut
-5. (optional) Twist the exposed strand wire and coat with solder
-
-### Step 5 - Mount motor driver 
-
-<a href="images/JB3-Assy_05-1.JPG"><img src="images/JB3-Assy_05-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_05-2.JPG"><img src="images/JB3-Assy_05-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_05-3.JPG"><img src="images/JB3-Assy_05-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_05-4.JPG"><img src="images/JB3-Assy_05-4.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_05-5.JPG"><img src="images/JB3-Assy_05-5.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_05-6.JPG"><img src="images/JB3-Assy_05-6.JPG" witdh="120" height="120"></a>
-
-1. Route the spliced cable through chassis
-
-2. Secure exposed red (+) and black (-) wires to the power terminals on motor driver
-    > Pay attention to the markings on the motor driver.  Incorrect wiring could damage the driver.
-3. Route the spliced cable under the motor driver to organize and prevent stress on screw terminal
-4. Secure motor driver to chassis using self taping screws
-5. Secure left and right motor wires to motor screw terminals
-    > ***Notice (3/11/2019):*** We made a slight mistake: the red and black wires for the left and right motor are actually flipped in the image shown above.  This will not cause damage, but the motors will spin backwards.  Please flip them to the correct orientation.
-
-### Step 6 - Mount WiFi antennas
-
-<a href="images/JB3-Assy_06-0.JPG"><img src="images/JB3-Assy_06-0.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_07-1.JPG"><img src="images/JB3-Assy_07-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_07-2.JPG"><img src="images/JB3-Assy_07-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_07-3.JPG"><img src="images/JB3-Assy_07-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_07-4.JPG"><img src="images/JB3-Assy_07-4.JPG" witdh="120" height="120"></a>
-
-1. Secure one patch antenna to the underside of top plate
-
-2. Secure the other patch antenna at edge of battery bay
-3. Route connectors as shown
-
-### Step 7 - Remove Jetson Nano module from developer kit
-
-<a href="images/JB3-Assy_06-1.JPG"><img src="images/JB3-Assy_06-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_06-2.JPG"><img src="images/JB3-Assy_06-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_06-3.JPG"><img src="images/JB3-Assy_06-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_06-4.JPG"><img src="images/JB3-Assy_06-4.JPG" witdh="120" height="120"></a>
-
-1. Remove standoff screws from Jetson Nano module
-
-2. Release the side latches of SODIMM connector using hands
-3. Slide Jetson Nano module out of SODIMM connector
-
-### Step 8 - Attach WiFi module to developer kit
-
-<a href="images/JB3-Assy_08-1.JPG"><img src="images/JB3-Assy_08-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_08-2.JPG"><img src="images/JB3-Assy_08-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_08-3.JPG"><img src="images/JB3-Assy_08-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_08-4.JPG"><img src="images/JB3-Assy_08-4.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_08-5.JPG"><img src="images/JB3-Assy_08-5.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_08-6.JPG"><img src="images/JB3-Assy_08-6.JPG" witdh="120" height="120"></a>
-
-1. Attach developer kit to chassis using self taping screws
-
-2. Snap antennae on to WiFi module using fingers
-3. Remove the screw from developer kit by the M.2 socket
-4. Insert WiFi module into M.2 slot on developer kit
-5. Fasten WiFi module to developer kit with screw removed in (3)
-6. Re-attach the Jetson Nano module to developer kit
-
-### Step 9 - Mount ball caster
-
-<a href="images/JB3-Assy_09-1.JPG"><img src="images/JB3-Assy_09-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_09-4.JPG"><img src="images/JB3-Assy_09-4.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_09-3.JPG"><img src="images/JB3-Assy_09-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_09-6.JPG"><img src="images/JB3-Assy_09-6.JPG" witdh="120" height="120"></a>
-
-1. Place the caster ball inside of shroud
-
-2. Insert the caster base into shroud, securing the ball
-    > If the socket is too tight, file it some.
-3. Attach the assembled caster onto the chassis with self taping screws
-    > It will share two screw holes with the motor driver.
-
-### Step 10 - Solder header onto *PiOLED* display
-
-<a href="images/JB3-Assy_10-1b.jpg"><img src="images/JB3-Assy_10-1b.jpg" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_10-4.JPG"><img src="images/JB3-Assy_10-4.JPG" witdh="120" height="120"></a>
-
-1. Secure the 6-pin right angle header to PiOLED display by some method
-
-2. Solder the pins depicted (3.3V, SDA, SCL, and GND solder seen when zoomed in on right image)
-    > The pins are close to the display screen, be careful to avoid the screen with soldering iron tip. 
-
-### Step 11 - Wire motor driver to *PiOLED* display
-
-<a href="images/JB3-Assy_11-1.JPG"><img src="images/JB3-Assy_11-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_11-3.JPG"><img src="images/JB3-Assy_11-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_11-5.JPG"><img src="images/JB3-Assy_11-5.JPG" witdh="120" height="120"></a>
-
-1. Select 4 wire segment of female-female jumper cables.
-    > We use brown, red, orange, yellow segment.  You can map the colors accordingly.
-
-2. Attach 3.3V (red), GND (brown), SDA (orange), and SCL (yellow) to motor driver as shown
-3. Route the 4 wire jumper cable segment through chassis
-4. Attach red, brown, orange and yellow wires to right angle header as depicted
-   > Pay close attention!  Reversing the red / brown wires could damage the system.
-
-### Step 12 - Mount camera
-
-<a href="images/JB3-Assy_12-1.JPG"><img src="images/JB3-Assy_12-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_12-2.JPG"><img src="images/JB3-Assy_12-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_12-3.JPG"><img src="images/JB3-Assy_12-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_12-4.JPG"><img src="images/JB3-Assy_12-4.JPG" witdh="120" height="120"></a>
-
-1. Attach the camera to the camera mount using 4x self tapping screws
-
-2. Attach the camera mount to chassis with 4x self tapping screws
-3. Insert the other end of ribbon cable into Jetson Nano developer kit
-4. (optional) Tuck the ribbon cable against heat sink to organize
-
-### Step 13 - Attach wide angle sensor
-
-<a href="images/JB3-Assy_13-1.JPG"><img src="images/JB3-Assy_13-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_13-2.JPG"><img src="images/JB3-Assy_13-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_13-3.JPG"><img src="images/JB3-Assy_13-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_13-4.JPG"><img src="images/JB3-Assy_13-4.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_13-5.JPG"><img src="images/JB3-Assy_13-5.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_13-6.JPG"><img src="images/JB3-Assy_13-6.JPG" witdh="120" height="120"></a>
-
-1. Peel off the original camera sensor
-
-2. Remove any excess adhesive material
-3. Remove the adhesive film cover from wide angle replacement sensor
-4. Attach wide angle replacement sensor to camera module
-5. Ensure the sensor connector is fastened to camera module
-
-### Step 14 - Mount battery
-
-<a href="images/JB3-Assy_14-1.JPG"><img src="images/JB3-Assy_14-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_14-2.JPG"><img src="images/JB3-Assy_14-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_14-3.JPG"><img src="images/JB3-Assy_14-3.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_14-4.JPG"><img src="images/JB3-Assy_14-4.JPG" witdh="120" height="120"></a>
-
-1. Attach double sided adhesive tabs to each end of battery, leaving some tab exposed
-
-2. Holding robot upside down, slide battery into battery bay
-3. Holding the battery in place, flip the robot and secure battery to chassis
-
-### Step 15 - Organize wires
-
-<a href="images/JB3-Assy_15-1.JPG"><img src="images/JB3-Assy_15-1.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_15-2.JPG"><img src="images/JB3-Assy_15-2.JPG" witdh="120" height="120"></a>
-<a href="images/JB3-Assy_15-3.JPG"><img src="images/JB3-Assy_15-3.JPG" witdh="120" height="120"></a>
-
-1. Route USB cables through chassis to organize and prevent dragging
-
-## Finished JetBot
-
-Once finished, your JetBot should look similar to this.
-
-<a href="images/JB3-Assy_16-5.JPG"><img src="images/JB3-Assy_16-5.JPG" witdh="220" height="220"></a>
-
-# Next step
-
-Follow the [software setup](software-setup).
-
-[![Analytics](https://ga-beacon.appspot.com/UA-135919510-1/jetbot/wiki/Hardware-Setup/?pixel)](https://github.com/igrigorik/ga-beacon)
+# キットの組み立て
+
+このページではALGYANオリジナルJetbotキット（仮）の組み立て方法について説明します。
+
+## 必要な工具、文具
+
+キットの構成によって違います。
+
+* 工具不要キット
+  * よく切れるはさみ
+  * 細字マジックペン
+* かんたん組み立てキット
+  * プラスドライバー
+  * ラジオペンチ
+  * よく切れるはさみ　または　ニッパー
+  * 細字マジックペン
+
+あると便利なもの
+
+* ケーブルタイ
+  * 配線をうまく固定するときに便利です。
+
+## 組み立て
+
+### ステップ(1) - 内容物の確認
+
+|名称|個数|説明|
+|--|--|--|
+|シャーシ|1袋|袋の内容は下記の通りです|
+|バッテリー|1箱|cheero 10000mAh|
+|無線LANドングル|1箱|Buffalo|
+|USBカメラ|1箱|Buffalo|
+|車輪|2個|モーターと同梱されています|
+|モーター|2個|車輪と同梱されています|
+|電源ケーブル|1本|片方がUSB-A、反対側がDCプラグです|
+|USBケーブル|1本|片方がUSB-A、反対側がマイクロUSB-Bです|
+|プラスねじ|4本|ナット、ショートピンと同梱されています|
+|ナット|4個|プラスねじ、ショートピンと同梱されています|
+|ショートピン|1個|ナット、プラスねじと同梱されています|
+|キャスター|1個||
+|PiOLED|1個|赤いプラスチック袋に入っています|
+|モータードライバ|1個|白い紙箱に入っています|
+|コネクタ基板|1個||
+|結束バンド|1本||
+|型紙|1枚|バッテリーとバッテリーホルダーを固定する際に使用します|
+|説明書|1枚||
+
+シャーシ袋の内容物
+
+|名称|個数|説明|外観|
+|:--:|:--:|:--:|:--:|
+|左サイド|1個|01Lの刻印があります|<img src="images/GNJB-01L.png" height="240">|
+|右サイド|1個|01R|<img src="images/GNJB-01R.png" height="240">|
+|基板ホルダー（前）|1個|02F|<img src="images/GNJB-02F.png" height="240">|
+|基板ホルダー（後）|1個|02R|<img src="images/GNJB-02R.png" height="240">|
+|連結板（中）|1個|03|<img src="images/GNJB-03.png" height="240">|
+|連結板（下）|1個|04|<img src="images/GNJB-04.png" height="240">|
+|キャスターベース（上）|1個|05T|<img src="images/GNJB-05T.png" height="240">|
+|キャスターベース（下）|1個|05B|<img src="images/GNJB-05B.png" height="240">|
+|キャップ|1個|06|<img src="images/GNJB-06.png" height="240">|
+|バッテリーホルダー|1個|07|<img src="images/GNJB-07.png" height="240">|
+|カメラホルダー|1個|08|<img src="images/GNJB-08.png" height="240">|
+
+### ステップ(2) - バッテリー組み立て
+
+バッテリーとバッテリーホルダーを固定します。
+
+1. 型紙と細字マジックペンを使い、バッテリーに位置決めの印を付けます。
+    * 印の付け方は型紙を参照してください。
+1. バッテリーホルダーに付いている両面テープの保護フィルムを剥がしてください。
+1. 位置決めの印に従い、バッテリーホルダーをバッテリーに接着してください。
+    * 軽く貼り付けた後に上下からしっかり押さえ、確実に接着してください。
+1. 結束バンドを使い、バッテリーホルダーとバッテリーを固定してください。
+    * 両面テープは強度が出るまで時間が掛かります。その間動かないようにするものです。
+    * しっかり固定したら余ったバンドを切り取っておいてください。
+      * ケガには十分注意して作業してください。
+
+### ステップ(3) - モーター取り付け
+
+* この項目は工具不要キットでは実施済です。
+
+1. シャーシの左サイド、右サイドを確認して手元に用意します。
+    * シャーシ左サイドには「01L」、右サイドには「01R」の刻印があります。
+1. モーター（左）、モーター（右）を確認して手元に用意します。
+    * モーターには左右があります。ケーブルが長い方が（左）、短い方が（右）です。
+1. プラスねじ 4本、ナット 4個を手元に用意します。
+1. シャーシの左サイドにモーター（左）をネジ止めします。
+1. シャーシの右サイドにモーター（右）をネジ止めします。
+
+### ステップ(4) - シャーシ組み立て
+
+1. キャスターをキャスターベース（下）にはめてください。
+    * 四角形に合わせてはめ込んだ後、キャスターを左に止まるまで回します。
+1. 左サイドと右サイドを連結板（中）で接続します。
+    * 連結板の上にあるU字型の構造が後ろ側に開くような向きにします。
+    * ピンを折らないよう注意してください。
+1. 連結板（下）を両サイドの下側にはめてください。
+1. 基板ホルダー（前）を両サイドの上、前側の突起にはめてください。
+1. 基板ホルダー（後）を両サイドの上、後ろ側の突起にはめてください。前後の基板ホルダーがうまくはまるようにしてください。
+1. キャスターベース（上）を両サイドの後ろ側にはめて下さい。
+    * キャップがはまる凹みが後ろになる向きです。
+1. キャスターベース（下）を両サイドの後ろ側にはめて下さい。
+    * キャップがはまる凹みが後ろになる向きです。
+1. キャスターベースにキャップをはめて固定してください。
+1. カメラホルダーを両サイドの前側にはめてください。
+    * 押さえバネが前になる向きです。
+
+### ステップ(5) - 車輪取り付け
+
+1. 左右の車輪をモーターの車軸に取り付けてください。
+    * 車軸の切り欠き部分が車輪の穴にうまくはまるようにしてください。
+
+### ステップ(6) - バッテリー取り付け
+
+1. バッテリーをシャーシに取り付けてください。
+    * バッテリーホルダーの突起がうまくシャーシにはまるようになっています。
+    * まず前側の2つの突起が連結板（中）のU字型にうまくはまるようにします。
+    * その後、バッテリーを前に押しながら後ろの突起がキャスターベース（上）にはまるようにします。
+
+### ステップ(7) - Jetson nano取り付け
+
+* この作業をする前に、ソフトウェアの初期設定を済ませておいてください。
+  * ソフトウェアの[セットアップ](software-setup)を参照してください。
+
+1. ショートピンをJetson nanoのJ48端子に挿入します。
+    * カメラ端子の隣にある2本のピンです。
+1. Jetson nanoの拡張端子（40ピン）にモータードライバ基板を挿入します。
+    * モータードライバ基板のスイッチが「ON」になっていることを確認してください。
+1. モータードライバ基板の上にコネクタ基板を挿入します。
+1. コネクタ基板の上にPiOLEDを挿入します。
+  　　* 位置と向きに注意してください。
+1. 無線LANドングルをJetson nanoのUSB端子に接続してください。
+1. Jetson nano基板の前側（コネクタが並んでいる側の反対）にある2つの穴が、基板ホルダーの前側にある2本のピンにはまる位置でななめに入れます。
+1. Jetson nano基板を後ろに倒し、後ろ側の2つの穴が基板ホルダーの後ろ側にある穴にはまるように位置合わせします。
+1. 基板ホルダーのフックが基板に引っかかる位置まで少し力を入れて基板を押し込みます。
+
+### ステップ(8) - 配線
+
+1. モーター（左）の配線をコネクタ基板に挿入します。
+    * 白いコネクタの左側に入れてください。
+1. モーター（右）の配線をコネクタ基板に挿入します。
+    * 白いコネクタの右側に入れてください。
+1. 両方のケーブルがバッテリー取り外しの邪魔にならないよう、サイドのフックに引っかけておいてください。
+1. USBカメラをカメラホルダーに取り付け、USB端子をJetson nanoに接続してください。
+    * カメラの台座がホルダーにはまるようになっています。
+1. USBケーブルのA端子をバッテリーに挿入し、マイクロB端子をコネクタ基板に接続してください。
+    * 2つあるポートのどちらに接続してもかまいません。
+1. 電源ケーブルのA端子をバッテリーに挿入してください。
+    * DCプラグをJetson nanoに接続するとnanoが起動していまいます。
+1. 配線類が走行の妨げにならないよう、ケーブルタイで固定しておくといいでしょう。
+
+# 次のステップ
+
+* ソフトウェアの[セットアップ](software-setup)

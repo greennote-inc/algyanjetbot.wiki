@@ -1,32 +1,26 @@
-Welcome to the JetBot Wiki!  Here you can find everything you need to get up and running with JetBot.
+# ALGYANオリジナルJetbot（仮） Wikiへようこそ
 
-If you run into any issues, please [let us know](../issues)!
+何か問題がありましたらお知らせください。 [let us know](../issues)!
 
-Happy JetBotting :)
+## はじめに
 
-### Getting started
+> まず最初に [Getting Started with Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit) を読んでおくと良いでしょう。Jetson nanoの標準的な使い方を知ることができます。
 
-> We recommend following the [Getting Started with Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit) guide before moving on to the JetBot project.  This will make sure you are familiar with the Jetson Nano and standard operation.
+下記の手順に従ってALGYANオリジナルJetbotを準備してください。
 
-Follow these steps and you should be up and running with JetBot in no time!
+1. ALGYANオリジナルJetbot Kitを [入手する](purchase)
+2. キットの[組み立て](hardware-setup)
+3. ソフトウェアの[セットアップ](software-setup)
+4. [事例](examples)を試してみる
 
-1. Get parts from the [bill of materials](bill-of-materials)
-2. Follow the [hardware setup](hardware-setup)
-3. Follow the [software setup](software-setup)
-4. Run through the [examples](examples)
+### オリジナルJetbotとの関わり方
 
-### Getting involved
+質問、示唆などは
 
-Ask a question, make a suggestion, share a project...
+* [issue](../../issues)を起票する
 
-<!--* Join the [chat server](https://discord.gg/Ady6NtF)-->
-* Create an [issue](../../issues)
-* Share your project on the [forum](https://devtalk.nvidia.com/default/board/139/jetson-embedded-systems/)
-
-### Useful stuff
+### お役立ち
 
 * [Battery tips](battery-tips)
 * [3D printing](3D-printing)
 * [jetbot_ros - Robot Operating System (ROS) port](https://github.com/dusty-nv/jetbot_ros)
-
-[![Analytics](https://ga-beacon.appspot.com/UA-135919510-1/jetbot/wiki/Home?pixel)](https://github.com/igrigorik/ga-beacon)
