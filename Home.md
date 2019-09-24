@@ -1,6 +1,7 @@
-# ALGYANオリジナルJetbot（仮） Wikiへようこそ
+# ALGYAN Jetbot AI学習キット Wikiへようこそ
 
-何か問題がありましたらお知らせください。 [let us know](../issues)!
+ALGYAN Jetbot AI学習キット（通称 ALGYAN Jetbot）の情報を集めたWikiページです。
+何か問題がありましたらお知らせください。 [（Issueに移動）](../issues)!
 
 ## はじめに
 
@@ -13,7 +14,7 @@
 3. ソフトウェアの[セットアップ](software-setup)
 4. [事例](examples)を試してみる
 
-### オリジナルJetbotとの関わり方
+### ALGYAN Jetbotとの関わり方
 
 質問、示唆などは
 
@@ -21,6 +22,4 @@
 
 ### お役立ち
 
-* [Battery tips](battery-tips)
-* [3D printing](3D-printing)
 * [jetbot_ros - Robot Operating System (ROS) port](https://github.com/dusty-nv/jetbot_ros)
