@@ -1,4 +1,4 @@
-# ALGYANオリジナルJetbot ソフトウェアのセットアップ
+# ALGYAN Jetbot ソフトウェアのセットアップ
 
 ソフトウェアのセットアップ手順について説明します。セットアップは前半と後半に分かれており、前半はJetson nanoを車体シャーシに乗せる前に行います。これは、基本的な設定をできるだけ素の状態のJetson nanoで行うためです。
 
@@ -6,24 +6,23 @@
 
 ALGYANオリジナルJetbotで使用するマイクロSDカードは本家と同じものです。
 
-1. Download the expandable JetBot SD card image [jetbot_image_v0p3p2.zip](https://drive.google.com/open?id=1GF2D814hkViwluZ5SgNKW56cQu_5Ekt5)
-    > The above expandable image should work on any SD card greater than or equal to 32GB.  If you run into issues please try the archived [63GB](https://drive.google.com/open?id=154LYkrFiBHFVV2kLTjRSwdV_vbZNdpxH) or [64GB](https://drive.google.com/open?id=1RgQ99QOqhcNxivSNJpetXdoOCqUWAWH_) images.
+1. JetBot SD card image 拡張用 [jetbot_image_v0p3p2.zip](https://drive.google.com/open?id=1GF2D814hkViwluZ5SgNKW56cQu_5Ekt5) をダウンロード
+    > 拡張用イメージは32GB以上のマイクロSDカードであれば動作するはずです。問題がある場合は [63GB版](https://drive.google.com/open?id=154LYkrFiBHFVV2kLTjRSwdV_vbZNdpxH) または [64GB版](https://drive.google.com/open?id=1RgQ99QOqhcNxivSNJpetXdoOCqUWAWH_) イメージを利用してみてください。
 
-2. Insert an SD card into your desktop machine
-3. Using [Etcher](https://www.balena.io/etcher/), select the ``jetbot_image_v0p3p0.zip`` image and flash it onto the SD card
-4. Remove the SD card from your desktop machine
+2. マイクロSDカードを作業用PCに挿入する
+3. [Etcher](https://www.balena.io/etcher/)などを使って``jetbot_image_v0p3p0.zip``に含まれるイメージをマイクロSDカードに書き込む
+4. 作業用PCからマイクロSDカードを取り出す
 
-### Step 2 - Boot Jetson Nano
+### Step 2 - Jetson Nanoを起動する
 
-1. Insert the SD card into your Jetson Nano (the micro SD card slot is located 
-   under the module)
+1. マイクロSDカードをJetson Nanoモジュールの下側にあるスロットに挿入する
 
-2. 作業用PCとJetson nanoをUSB A-マイクロUSBケーブルで接続します。
+2. 作業用PCとJetson nanoをUSB A-マイクロUSBケーブルで接続する
 
-3. ショートピンがJetson nanoのJ48端子に挿入されていることを確認します。
+3. ショートピンがJetson nanoのJ48端子に挿入されていることを確認する
     * ハードウェアのセッティングをマニュアル通りに行っていれば問題ないはずです。
 
-4. Jetson nanoの電源端子に製品付属の電源ケーブル（片方がUSB-A、反対側がDCプラグ）を接続し、反対側をUSBバッテリーに接続してください。接続が完了したらバッテリー横のボタンを押し、電源を投入してください。
+4. Jetson nanoの電源端子に製品付属の電源ケーブル（片方がUSB-A、反対側がDCプラグ）を接続し、反対側をUSBバッテリーに接続してください。接続が完了したらバッテリー横のボタンを押す（電源ON）
 
 ### Step 3 - Jetson nanoの初期設定
 
@@ -118,65 +117,37 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
     $ sudo shutdown -h now
     ````
 
-これで設定の前半は終了です。ハードウェアのセッティングに戻ってください。
+これで設定の前半は終了です。ハードウェアのセッティングに戻ってください。ハードウェアのセッティングが完了したら次の作業から再開します。
 
-### Step 4 - Connect to JetBot from web browser
+### Step 4 - ウェブブラウザでJetBotに接続
 
-After your robot is connected to WiFi, you can connect to the robot from a web browser by performing the following steps
+1. バッテリー横のボタンを押す（電源ON）
+2. Jetbotが起動するのを待つ
+    > 正常に起動すればOLEDディスプレイにWi-Fi接続のIPアドレスが表示されます。まれに起動に失敗することがあります。
+3. ブラウザから ``http://<自分で設定したJetson Nanoのホスト名>.local:8888`` に接続する
+    > ホスト名が「algyan-jetbot」だとすると、接続先は ``http://algyan-jetbot.local:8888`` になります。
+    > ブラウザはChromeを使うことをお勧めします。Safariでは文字が正常に入手できない現象が起こることを確認しています。
+4. Jupiter Notebookのログイン画面がでるので、パスワード ``jetbot`` でログインする
 
-1. Shutdown JetBot using the Ubuntu GUI
+### Step 5 - パワーモードの設定
 
-2. Unplug your HDMI monitor, USB keyboard, mouse and power supply from Jetson Nano
-3. Power the JetBot from the USB battery pack by plugging in the micro-USB cable
-4. Wait a bit for JetBot to boot
-2. Check the IP address of your robot on the *piOLED* display screen.  Enter this in place of ``<jetbot_ip_address>`` in the next command
-3. Navigate to ``http://<jetbot_ip_address>:8888`` from your desktop's web browser
+ALGYAN Jetbotで使用している電源系の供給能力には限りがあり、Jetson Nanoをフルパワーで動作させることはできません。パワーモードを ``5W`` に設定して電力消費を抑えます。
 
->  You shouldn't need to connect your robot to a monitor past this step! 
+1. ブラウザから ``http://<自分で設定したJetson Nanoのホスト名>.local:8888`` に接続し、Jupiter Notebookにログインする
+    > Step 4から継続して作業する場合は既に接続済のはずです。
 
-### Step 5 - Install latest software (optional)
-
-The JetBot GitHub repository may contain software that is newer than that pre-installed
-on the SD card image.  To install the latest software:
-
-1. If you haven't already, connect to your robot by going to ``http://<jetbot_ip_address>:8888``
-
-2. Click the ``+`` icon to open the Jupyter Lab launcher
-3. Launch a new terminal
-2. Get and install the latest JetBot repository from GitHub by entering the following commands
-    ```bash
-    git clone https://github.com/NVIDIA-AI-IOT/jetbot
-    cd jetbot
-    sudo python3 setup.py install
-    ``` 
-3. Replace the old notebooks with the new notebooks by entering
-    ```bash
-    sudo apt-get install rsync
-    rsync jetbot/notebooks ~/Notebooks
-    ```
-
-### Step 6 - Configure power mode
-
-To ensure that the Jetson Nano doesn't draw more current than the battery pack can supply,
-place the Jetson Nano in ``5W`` mode by calling the following command
-
-1. If you haven't already, connect to your robot by going to ``http://<jetbot_ip_address>:8888``
-
-2. Click the ``+`` icon to open the Jupyter Lab launcher
-3. Launch a new terminal
-4. Select 5W power mode
+2. ``+`` アイコンを押してランチャーを表示する
+3. ターミナルを起動する
+4. 下記のコマンドを実行して5Wモードに設定する
 
     ```bash
     sudo nvpmodel -m1
     ```
-5. Verify the Jetson Nano is in 5W power mode
+5. 正しく5Wモードに設定されたことを確認する
     ```bash
     sudo nvpmodel -q
     ```
 
-## Next
+## 次のステップ
 
-Follow the [examples](examples).
-
-
-[![Analytics](https://ga-beacon.appspot.com/UA-135919510-1/jetbot/wiki/Software-Setup/?pixel)](https://github.com/igrigorik/ga-beacon)
+ [examples](examples)に進んでください。
