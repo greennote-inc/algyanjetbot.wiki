@@ -39,7 +39,7 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
     ```
     1. Edit a connection を選択
       <img src="images/nmtui-01.png" width="640">
-    1. 右側のメニューから\<add\>を選択し、New ConnectionからWi-Fiを選択する
+    1. 右側のメニューから``<add>``を選択し、New ConnectionからWi-Fiを選択する
       <img src="images/nmtui-02.png" width="640">
     1. 管理者から与えられた接続情報に従い、以下の項目を入力する
         * Profile name
@@ -49,20 +49,20 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
         * SSID
           * 管理者から指示されたWi-FiのSSID
         * Mode
-            * \<Client\>
+            * ``<Client>``
         * Security
           * WPA and WPA2 Personal　を選択
         * Password
           * 管理者から指示されたWi-Fiのパスワード
       <img src="images/nmtui-03.png" width="640">
-    1. \<OK\>、\<Back\>を順に押してメインメニューに戻る
+    1. ``<OK>``、``<Back>``を順に押してメインメニューに戻る
     1. Set system hostname を選択する
       <img src="images/nmtui-04.png" width="640">
     1. Jetson nanoのホストネームを入力する
         * 他の学習者と被らない名前にすること
         * 管理者から指示があればそれに従う
       <img src="images/nmtui-05.png" width="640">
-    1. \<OK\>、\<Quit\>を順に押して設定終了
+    1. ``<OK>``、``<Quit>``を順に押して設定終了
 
 3. タイムゾーンを日本(Asia/Tokyo)に設定する
       ```sh
