@@ -1,23 +1,22 @@
-This page lists the examples provided with JetBot.
+このページはALGYANオリジナルJetbotで試せる事例集です。
 
-> Make sure your robot is connected to WiFi as described in the [software setup](software-setup)
+> [ソフトウェアのセットアップ](software-setup)を確実に完了しておいてください。
 
-### Example 1 - Basic Motion
+### Example 1 - 基本動作
 
-In this example we'll control JetBot by programming from a web browser.
+ウェブブラウザ経由でJetbotをコントロールします。
 
 <a href="images/JL01_Basic-Motion.png"><img src="images/JL01_Basic-Motion.png" height="320"></a>
 
-1. Connect to your robot by navigating to ``http://<jetbot_ip_address>:8888``
+1. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
+2. デフォルトのパスワード ``jetbot`` でログインする
+3. ``~/Notebooks/basic_motion/`` に移動
+4. [``basic_motion.ipynb``](../../jetbot/blob/master/notebooks/basic_motion/basic_motion.ipynb) ノートブックを開き、指示に従って操作する
+    > Jetbotが実際に動きます。十分なスペースを確保してください。
 
-2. Sign in with the default password ``jetbot``
-3. Navigate to ``~/Notebooks/basic_motion/``
-4. Open and follow the [``basic_motion.ipynb``](../../jetbot/blob/master/notebooks/basic_motion/basic_motion.ipynb) notebook
-    > Make sure JetBot has enough space to move around.
+### Example 2 - 遠隔操作
 
-### Example 2 - Teleoperation
-
-> This example requires a gamepad controller connected to your workstation.
+> この項目を試すにはゲームコントローラーが必要です。キットには付属しておりませんので、ここでは原文を示すに留めます。実施したい場合は利用者側でご準備ください。
 
 In this example we'll drive JetBot remotely, view live streaming video, and save snapshots!
 
@@ -30,99 +29,86 @@ In this example we'll drive JetBot remotely, view live streaming video, and save
 3. Navigate to ``~/Notebooks/teleoperation/``
 3. Open and follow the [``teleoperation.ipynb``](../../jetbot/blob/master/notebooks/teleoperation/teleoperation.ipynb) notebook
 
-### Example 3 - Collision avoidance
+### Example 3 - 衝突回避
 
-In this example we'll collect an *image classification* dataset that will be used to help keep
-JetBot safe!  We'll teach JetBot to detect two scenarios ``free`` and ``blocked``.  We'll use this AI classifier to prevent JetBot from entering dangerous territory.
+この事例ではJetbotを安全に走らせるために必要な*イメージ分類*データセットを収集します。Jetbotに``free（障害物なし）`` and ``blocked（障害物あり）`` の2つのシナリオを教えます。このAI分類器を使い、Jetbotが危険な領域に侵入するのを防ぎます。
 
-#### Step 1 - Collect data on JetBot
+#### Step 1 - Jetbotでデータを集める
 
-> We provide a [pre-trained model](https://drive.google.com/open?id=1UsRax8bR3R-e-0-80KfH2zAt-IyRPtnW) so you can skip to step 3 if desired.  This model was trained on a limited dataset using the Raspberry Pi V2 Camera with wide angle attachment.
+> NVIDIAから [訓練済モデル](https://drive.google.com/open?id=1UsRax8bR3R-e-0-80KfH2zAt-IyRPtnW) が提供されています。これを使うことでステップ1、2を省略してステップ3に進むことができます。このモデルは広角レンズを装着したRaspberry Pi V2カメラによって収集された限定的なデータセットを用いて学習されています。本キットではRaspberry Pi V2カメラと同じ画角のUSBカメラを使っており、このモデルをそのまま使用することができます。カメラ位置によって認識精度に影響がありますので、いろいろ試してみてください。
 
 <a href="images/JL03a_Data-Collection.png"><img src="images/JL03a_Data-Collection.png" height="320"></a>
 
-1. Connect to your robot by navigating to ``http://<jetbot_ip_address>:8888``
+1. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
+2. デフォルトのパスワード ``jetbot`` でログインする
+3. メニューから ``Kernel`` -> ``Shutdown All Kernels...`` を選択し、動作中のカーネルを全て終了する
+4. ``~/Notebooks/collision_avoidance/`` に移動する
+4. ``data_collection.ipynb`` ノートブックを開き、指示に従って操作する
 
-2. Sign in with the default password ``jetbot``
-2. Shutdown all other running notebooks by selecting ``Kernel`` -> ``Shutdown All Kernels...``
-3. Navigate to ``~/Notebooks/collision_avoidance/``
-4. Open and follow the ``data_collection.ipynb`` notebook
-
-#### Step 2 - Train neural network
+#### Step 2 - ニューラルネットワークの学習
 
 <a href="images/JL03b_Training.png"><img src="images/JL03b_Training.png" height="320"></a>
 
-##### Option 1 - Train on Jetson nano
-1. Shutdown your robot and remove the micro USB power cable.
+##### 選択肢その1 - Jetson nano上での学習
 
-2. Power the Jetson Nano by using the 5V wall power supply.
-3. Connect to your robot by navigating to ``http://<jetbot_ip_address>:8888``
-4. Sign in with the default password ``jetbot``
-5. In the Jupyter Lab tab, navigate to ``~/collision_avoidance``
-6. Upload the collision avoidance [training notebook](../../jetbot/blob/master/notebooks/collision_avoidance/train_model.ipynb) to this folder
-7. Open and follow the ``train_model.ipynb`` notebook
+> 本キットには5V AC電源アダプタは付属していません。必要に応じて利用者側で準備してください。
 
-##### Option 2 - Train on other GPU machine
-1. Connect to a GPU machine with PyTorch installed and a Jupyter Lab server running
+1. Jetbotをシャットダウンし、バッテリーに繋がっている電源ケーブルを取り外す
+2. 5V AC電源アダプタを接続し、Jetbotを起動する
+3. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
+4. デフォルトのパスワード ``jetbot`` でログインする
+5. ``~/collision_avoidance`` に移動する
+6. ``train_model.ipynb`` ノートブックを開き、指示に従って操作する
 
-2. Upload the collision avoidance [training notebook](../../jetbot/blob/master/notebooks/collision_avoidance/train_model.ipynb) to this machine
-3. Open and follow the ``train_model.ipynb`` notebook
+##### 選択肢その2 - 他のGPU付きPC上での学習
 
-#### Step 3 - Run live demo on JetBot
+1. PyTorchがインストールされており、Juputer Labサーバーが動作しているGPU付きPCに接続する
+2. 衝突回避 [学習用ノートブック](../../jetbot/blob/master/notebooks/collision_avoidance/train_model.ipynb) をこのマシンにアップロードする
+3. ``train_model.ipynb`` ノートブックを開き、指示に従って操作する
+
+#### Step 3 - JetBot上で実行
 
 <a href="images/JL03c_Live-demo.png"><img src="images/JL03c_Live-demo.png" height="320"></a>
 
-1. Power your robot from the USB battery pack
+1. Jetbotをバッテリーに接続し、起動する
+2. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
+3. デフォルトのパスワード ``jetbot`` でログインする
+4. メニューから ``Kernel`` -> ``Shutdown All Kernels...`` を選択し、動作中のカーネルを全て終了する
+5. ``~/Notebooks/collision_avoidance`` に移動する
+6. ``live_demo.ipynb`` ノートブックを開き、指示に従って操作する
+    > Jetbotの周辺に十分な動作スペースを確保し、慎重に作業を進めてください。
 
-2. Connect back to your robot by navigating to ``http://<jetbot_ip_address>:8888``
-3. Sign in with the default password ``jetbot``
-4. Shutdown all other running notebooks by selecting ``Kernel`` -> ``Shutdown All Kernels...``
-5. Navigate to ``~/Notebooks/collision_avoidance``
-6. Open and follow the ``live_demo.ipynb`` notebook
-    > Start cautious and give JetBot enough space to move around.
+### Example 4 - 物体追従
 
-#### Video
-
-This video shows multiple JetBots running collision avoidance
-
-[![](http://img.youtube.com/vi/6cLk9TSgFSw/0.jpg)](http://www.youtube.com/watch?v=6cLk9TSgFSw "Launching of JetBots")
-
-### Example 4 - Object Following
-
-In this example we'll have JetBot follow an object using a pre-trained model capable of detecting common objects like``Person``, ``Cup``, and ``Dog``.  While doing this, JetBot will run the collision avoidance model from Example 3 to make sure it stays safe!
+この事例では ``人`` 、``カップ`` 、``イヌ`` などを検出することができる学習済モデルを利用し、Jetbotにこれらの物体を追跡させます。これを実行している間、Jetbotは上記の衝突回避を同時に実行し、、自らの安全を保っています。
 
 <a href="images/JL04_Object-Following.png"><img src="images/JL04_Object-Following.png" height="320"></a>
 
-1. Connect to your robot by navigating to ``http://<jetbot_ip_address>:8888``
+1. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
+2. デフォルトのパスワード ``jetbot`` でログインする
+3. メニューから ``Kernel`` -> ``Shutdown All Kernels...`` を選択し、動作中のカーネルを全て終了する
+4. ``~/Notebooks/object_following`` に移動する
+5. 学習済モデル [ssd_mobilenet_v2_coco.engine](https://drive.google.com/open?id=1RnNBHPDphIOWwHCSfeMCWQ7XN3w3tKFD) をこのフォルダにアップロードする
+    > Example 3で利用した衝突回避モデルが ``~/Notebooks/collision_avoidance``　に置かれていることも確認してください
+6. ``live_demo.ipynb`` ノートブックを開き、指示に従って操作する
+    > Jetbotの周辺に十分な動作スペースを確保し、慎重に作業を進めてください。
 
-2. Shutdown all other running notebooks by selecting ``Kernel`` -> ``Shutdown All Kernels...``
-3. Navigate to ``~/Notebooks/object_following/``
-4. Upload the pre-trained [ssd_mobilenet_v2_coco.engine](https://drive.google.com/open?id=1RnNBHPDphIOWwHCSfeMCWQ7XN3w3tKFD) model to this folder
-    > Also make sure the collision avoidance model from Example 3 is in ``~/Notebooks/collision_avoidance``
-4. Open and follow the ``live_demo.ipynb`` notebook
-    > Start cautious and give JetBot enough space to move around.
+## 次に
 
-#### Video
+Jetbotをもっと賢くしましょう。
 
-This video shows JetBot following a person and avoiding obstacles
+* 衝突回避用のデータをもっとたくさん集める
+* 他のニューラルネットワークアーキテクチャを試してみる ( [torchvision](https://pytorch.org/docs/stable/torchvision/models.html) に多くの事例があります！)
+* 衝突回避を利用して別のタスクを実行する（例えば ``ネコがいる`` / ``ネコがいない``を見分け、``ネコがいる`` 場合は ``駆け出す`` など）
 
-[![](http://img.youtube.com/vi/MBUEbU9Q6wg/0.jpg)](http://www.youtube.com/watch?v=MBUEbU9Q6wg "Dancing with JetBot")
+まったく新しい何かを造り出しましょう！
 
-## Next
-
-Make JetBot smarter
-
-* Collect more collision avoidance data
-* Try out different neural network architectures (the [torchvision](https://pytorch.org/docs/stable/torchvision/models.html) package has lots!)
-* Modify the collision avoidance example for a new task (ie: ``cat`` / ``no cat``.  if ``cat`` then ``run``)
-
-Create something entirely new!
-
+* 衝突回避を利用して新しいプロジェクトを立ち上げる
+* Jetbotに新しいハードウェアを付け加えることに挑戦してみる（Jetson GPIOや[Adafruit Blinka](https://blog.adafruit.com/2019/03/18/adafruit-blinka-support-for-the-nvidia-jetson-series-nvidia-gtc19-nvidiaembedded/) を利用すると簡単です）
 * Modify the collision avoidance example for your own project
 * Try out some new hardware with Jetson Nano.  It's easy with Jetson GPIO and [Adafruit Blinka](https://blog.adafruit.com/2019/03/18/adafruit-blinka-support-for-the-nvidia-jetson-series-nvidia-gtc19-nvidiaembedded/)
 
-Share it with us
+そしてそれらを共有しましょう。
 
 * [NVIDIA Developer Forums](https://devtalk.nvidia.com/default/board/372/jetson-projects/)
-
-[![Analytics](https://ga-beacon.appspot.com/UA-135919510-1/jetbot/wiki/Examples/?pixel)](https://github.com/igrigorik/ga-beacon)
+* [IoT ALGYAN](https://algyan.connpass.com)
