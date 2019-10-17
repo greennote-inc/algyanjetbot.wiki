@@ -77,6 +77,11 @@ Jetson NanoのLED、モータードライバ基板のLEDが点灯することを
     * ``Launcher`` 画面から ``Python 3``　を選択
 ![](./images/TroubleShoot-09.png)
 
+1. セルに ``!i2cdetect -r -y 1`` と入力し、実行
+    * Jetson Nanoに接続されているI2Cデバイスの一覧が表示されます。
+    * ``40:40`` という表示があることを確認します（下図の赤丸部分）。
+      * モータードライバがI2Cバスのアドレス ``0x40 `` に接続されているという意味です。
+![](./images/TroubleShoot-16.png)
 1. セルに``from Adafruit_MotorHAT import Adafruit_MotorHAT``　と入力し、実行
     * エラーが出た場合はマイクロSDカードの作成に失敗しています。[ソフトウェアのセットアップ](Software-Setup.md)から作業をやりなおしてください。
 1. 次のセルに``motor_driver = Adafruit_MotorHAT(addr=0x40, i2c_bus=1)`` 　と入力し、実行
