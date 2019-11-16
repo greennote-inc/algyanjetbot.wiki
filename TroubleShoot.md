@@ -22,12 +22,162 @@ ALGYAN Jetbotが動作しない時は、下記の手順に従って対応して�
 
 ## 事例3. PCから接続はできるが、Wi-Fiの設定ができない／繋がらない
 
-[作成中]
+PCとUSB接続してログインはできたが、W-Fiの設定ができない／繋がらない場合の対応手順です。
 
+* 状況確認方法
+  * OLEDディスプレイの ``wlan0`` にIPアドレスが表示されている場合はWi-Fi接続できています。事例4に進んでください。
+  * 無線LANドングルの青いランプが点滅していますか？　点滅している場合は `Step 1.` に進んでください。常時点灯になっている場合、まったく点灯していない場合は何らかの原因でJetbotの起動が失敗しています。いったん電源ケーブルを取り外し、10秒以上待ってから改めて起動してください。
+
+### Step 1. 接続情報の確認
+
+まずは、他のPCやタブレット、スマホなどでWi-Fiアクセスポイントに接続できることを確認してください。その際、アクセスポイント名（SSID）、パスフレーズを間違いなくメモしておいてください。
+
+* 注意点
+  * Jetbotキットは2.4GHz帯しか対応していません。5GHz帯のアクセスポイントには接続できないので注意してください。
+
+### Step 2. USB経由でPCを接続して起動
+
+既に説明したとおりの方法で、作業用PCとJetbotをUSBケーブルで接続し、起動してください。起動したらしばらく待ち、作業用PCからJetbotに `ssh jetbot@192.168.55.1` でSSH接続します。
+
+### Step 3. JetbotがWi-Fiの電波を受信できているかどうかの確認
+
+コンソールから `nmcli d wifi list` を実行し、Jetbotから見えているWi-Fiアクセスポイント名、およびその接続状態を確認してください。
+
+```sh
+$ nmcli d wifi list
+IN-USE  SSID           MODE   CHAN  RATE        SIGNAL  BARS  SECURITY
+*       （SSID名）      Infra  6     130 Mbit/s  77      ▂▄▆_  WPA1 WPA2
+$
+```
+
+接続しようとしているアクセスポイントが表示されている場合は `Step 5.` に進んでください。アクセスポイント名が出ていない場合、Wi-Fi管理者に「SSIDがステルスモードになっているかどうか」を確認してください。
+
+* ステルスモードになっている場合
+  * Step 4.に進んでください。
+* ステルスモードになっていない場合
+  * 何らかの原因で（2.4GHz帯に対応していない、など）Jetbotはそのアクセスポイントに接続することができません。他のアクセスポイントを用意してください。
+  * なお、Jetbotの設定が完了した後はインターネット接続は必要ありません。作業用PCとJetbotが通信できれば十分です。従って、予備のアクセスポイントを単独で使用することができます。
+
+### Step 4. ステルスモードのアクセスポイントにアクセスできるようにする
+
+コンソールから `sudo iwlist wlan0 scanning （アクセスポイント名）` を実行し、ステルスモードのアクセスポイントが検出できるようにしてください。
+
+```sh
+$ sudo iwlist wlan0 scanning essid （アクセスポイント名）
+（大量の情報が表示されます）
+$
+```
+
+実行が完了したら、再び `nmcli d wifi list` を実行し、アクセスポイント名が表示されることを確認してください。
+
+* アクセスポイント名が表示されない場合
+  * 何らかの原因で（2.4GHz帯に対応していない、など）Jetbotはそのアクセスポイントに接続することができません。他のアクセスポイントを用意してください。
+  * なお、Jetbotの設定が完了した後はインターネット接続は必要ありません。作業用PCとJetbotが通信できれば十分です。従って、予備のアクセスポイントを単独で使用することができます。
+
+### Step 5. アクセスポイントの設定を行う
+
+ここまで完了していればJetbotはWi-Fiアクセスポイントに接続できる状態になっています。ソフトウェアの[セットアップ](software-setup)に進み、`Step 3.` に従って再度Wi-Fiアクセスポイントの設定を行ってください。
 
 ## 事例4. Wi-Fi設定まで完了しているが、PCからWi-Fi経由でJupiter Notebookに接続できない
 
-[作成中]
+Wi-Fi接続が完了し、OLEDディスプレイにIPアドレスが表示されているが、作業用PCからブラウザ経由でJupiter Notebookに接続できない場合の対応手順です。
+
+### Step 0. 起動が完了するのを待つ
+
+対策に取りかかる前に、まずは少し時間をおいてブラウザからの接続を何度か試してみてください。Jetson NanoはPCとして見るとさほど高機能ではないため、Jupiter Notebookのような重いアプリを起動して利用できるようになるには少し時間が掛かります。数分待ってもどうしても接続できない場合は `Step 1.` に進んでください。
+
+### Step 1. 作業用PCとJetbotのIPアドレス確認
+
+作業用PCとJetbotは（ネットワーク側で何か対策をしていない限り）同一サブネットに接続されている必要があります。
+
+* サブネットマスクの確認
+  * ネットワーク管理者に、接続しようとしているネットワークのサブネットマスク、またはCIDRブロックのサイズを確認してください。
+* 同一サブネットの確認
+  * 作業用PC、Jetbotそれぞれに割り当てられているIPアドレスを確認し、同一サブネットに接続されていることを確認してください。
+
+同一サブネットに接続されていない場合はネットワーク管理者に相談し、同一サブネットに接続できる方法を教えてもらってください
+
+* どうしても同一サブネットに接続できない場合
+  * どうしても同一サブネットに接続できない場合でも、IP通信が可能であれば作業そのものは進められます。
+  * ブラウザから接続するURLを ``http://<Jetson NanoのIPアドレス>:8888`` に変更してください。
+    * ただしJetbotのIPアドレスは都度変わる可能性があります。十分確認して作業を進めてください。
+
+### Step 2. 通信状態の確認
+
+次に通信状態の確認を行います。作業用PCのコンソールから `ping <jetbotのホスト名>.local -c 20` を実行してください。
+
+```sh
+$ ping algyan-jetbot.local -c 20
+PING algyan-jetbot.local (172.24.*.*): 56 data bytes
+64 bytes from 172.24.*.*: icmp_seq=0 ttl=64 time=1.687 ms
+64 bytes from 172.24.*.*: icmp_seq=1 ttl=64 time=108.734 ms
+64 bytes from 172.24.*.*: icmp_seq=2 ttl=64 time=33.492 ms
+64 bytes from 172.24.*.*: icmp_seq=3 ttl=64 time=53.354 ms
+64 bytes from 172.24.*.*: icmp_seq=4 ttl=64 time=71.216 ms
+64 bytes from 172.24.*.*: icmp_seq=5 ttl=64 time=101.941 ms
+64 bytes from 172.24.*.*: icmp_seq=6 ttl=64 time=117.005 ms
+64 bytes from 172.24.*.*: icmp_seq=7 ttl=64 time=45.109 ms
+64 bytes from 172.24.*.*: icmp_seq=8 ttl=64 time=60.927 ms
+64 bytes from 172.24.*.*: icmp_seq=9 ttl=64 time=76.061 ms
+64 bytes from 172.24.*.*: icmp_seq=10 ttl=64 time=102.098 ms
+64 bytes from 172.24.*.*: icmp_seq=11 ttl=64 time=22.555 ms
+64 bytes from 172.24.*.*: icmp_seq=12 ttl=64 time=34.298 ms
+64 bytes from 172.24.*.*: icmp_seq=13 ttl=64 time=62.024 ms
+64 bytes from 172.24.*.*: icmp_seq=14 ttl=64 time=85.371 ms
+64 bytes from 172.24.*.*: icmp_seq=15 ttl=64 time=100.187 ms
+64 bytes from 172.24.*.*: icmp_seq=16 ttl=64 time=25.429 ms
+64 bytes from 172.24.*.*: icmp_seq=17 ttl=64 time=47.972 ms
+64 bytes from 172.24.*.*: icmp_seq=18 ttl=64 time=67.895 ms
+64 bytes from 172.24.*.*: icmp_seq=19 ttl=64 time=90.935 ms
+
+--- akira-jetbot.local ping statistics ---
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 1.687/65.415/117.005/31.629 ms]
+$
+```
+
+20個分のデータが表示されれば正常です。
+
+* 20個分のデータが表示されない場合
+ * 作業用PC、ネットワークのいずれかに不調が発生、または使用制限が掛かっていると思われます。それぞれの管理者に相談してください。
+
+データは表示されているが20個より少ない場合、また `time=` で表示されている値に大きいものが含まれている場合（環境にもよりますが、目安としては800以上）は `Step 2.` に進んでください。そうでない場合は `Step 3.` に進んでください。
+
+### Step 2. Wi-Fiドングルの節電モード変更
+
+Ubuntu共通の問題点として、USB型のWi-Fiアダプタを使用した場合に通信がうまくできない場合があるという不具合が報告されているようです。これは必ず発生するというわけではなく、使用環境やアクセスポイントとの相性によって状況が異なるようです。もし `Step 1.` で通信が遅かったり途切れたりする現象が見つかっている場合は、設定を手動で変更することで状況が改善される可能性があります。
+
+作業用PCからJetbotにログインした状態で、コンソールから `sudo iwconfig wlan0 power off` を実行して節電モードをOFFにします。その後、`iwconfig wlan0` を実行して設定を確認します。
+
+```sh
+$ sudo iwconfig wlan0 power off
+$ iwconfig wlan0
+wlan0     IEEE 802.11  ESSID:"アクセスポイント名"
+          Mode:Managed  Frequency:2.437 GHz  Access Point: **:**:**:**:**:**
+          Bit Rate=72.2 Mb/s   Tx-Power=20 dBm
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Power Management:off
+          Link Quality=57/70  Signal level=-53 dBm
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:12  Invalid misc:97   Missed beacon:0
+
+$
+```
+
+`Power Management:off`　と表示されていれば設定変更終了です。
+
+なお、この設定は再起動したら元に戻ってしまいますので、必要に応じて再起動後に都度実施してください。
+
+### Step 3. ブラウザからJupiter Notebookに接続する
+
+ここまで完了していれば、作業用PCとJetbotの間の通信は正常に行われています。Jupiter Notebookへの接続を再度試してみてください。
+
+* ブラウザから ``http://<自分で設定したJetson Nanoのホスト名>.local:8888`` に接続する
+    > ホスト名が「algyan-jetbot」だとすると、接続先は ``http://algyan-jetbot.local:8888`` になります。
+    > ブラウザはChromeを使うことをお勧めします。Safariでは文字が正常に入手できない現象が起こることを確認しています。
+* Jupiter Notebookのログイン画面がでるので、パスワード ``jetbot`` でログインする
+
+これでもJupiter Notebookが正常に表示されない場合は、作業用PCの不具合、セキュリティ設定その他の理由で通信が正常に行われていないと思われます。作業用PCの管理者に相談してください。
 
 ## 事例5. Jupiter Notebookには接続できるが、Basic Motionが途中でエラーになる
 
