@@ -7,6 +7,9 @@
 ALGYANオリジナルJetbotで使用するマイクロSDカードは本家と同じものです。
 
 1. JetBot SD card image 拡張用 [jetbot_image_v0p3p2.zip](https://drive.google.com/open?id=1GF2D814hkViwluZ5SgNKW56cQu_5Ekt5) をダウンロード
+
+    > 2020年3月時点での最新版 [jetbot_image_v0p4p0.zip](https://drive.google.com/open?id=1G5nw0o3Q6E08xZM99ZfzQAe7-qAXxzHN) での動作は現在確認中です。特別な事情がない限り、まだ使用しないでください。
+
     > 拡張用イメージは32GB以上のマイクロSDカードであれば動作するはずです。問題がある場合は [63GB版](https://drive.google.com/open?id=154LYkrFiBHFVV2kLTjRSwdV_vbZNdpxH) または [64GB版](https://drive.google.com/open?id=1RgQ99QOqhcNxivSNJpetXdoOCqUWAWH_) イメージを利用してみてください。
 
 2. マイクロSDカードを作業用PCに挿入する
@@ -21,6 +24,7 @@ ALGYANオリジナルJetbotで使用するマイクロSDカードは本家と同
 
 3. ショートピンがJetson nanoのJ48端子に挿入されていることを確認する
     * ハードウェアのセッティングをマニュアル通りに行っていれば問題ないはずです。
+     <img src="images/j48-01.jpg" width="640">
 
 4. Jetson nanoの電源端子に製品付属の電源ケーブル（片方がUSB-A、反対側がDCプラグ）を接続し、反対側をUSBバッテリーに接続してください。接続が完了したらバッテリー横のボタンを押す（電源ON）
 
@@ -33,33 +37,30 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
     $ ssh jetbot@192.168.55.1
     ```
 
-2. nmtuiコマンドを使ってネットワーク接続の設定を行う
+1. 自動アップデートをOFFにする
+  自動的にubuntuのアップデートが開始されないようにしておきます。下記の通り`/etc/apt/apt.conf.d/20auto-upgrades` を修正してください。編集にはroot権限が必要です。
+
+      ``` sh
+      $ cat /etc/apt/apt.conf.d/20auto-upgrades
+      APT::Periodic::Update-Package-Lists "0";  // 初期状態"1"を"0"に書き換えます
+      APT::Periodic::Unattended-Upgrade "0";    // 初期状態"1"を"0"に書き換えます
+      ```
+
+1. nmtuiコマンドを使ってネットワーク接続の設定を行う
     ```sh
     $ sudo nmtui
     ```
 
-    1. Edit a connection を選択
+    1. Activate a connection を選択
         <img src="images/nmtui-01.png" width="640">
 
-    1. 右側のメニューから``<add>``を選択し、New ConnectionからWi-Fiを選択する
+    1. 管理者から指定されたWi-Fiアクセスポイントを選択する
         <img src="images/nmtui-02.png" width="640">
 
-    1. 管理者から与えられた接続情報に従い、以下の項目を入力する
-        * Profile name
-          * デフォルトのままでかまいません。
-        * Device
-          * （空白）
-        * SSID
-          * 管理者から指示されたWi-FiのSSID
-        * Mode
-            * ``<Client>``
-        * Security
-          * WPA and WPA2 Personal　を選択
-        * Password
-          * 管理者から指示されたWi-Fiのパスワード
+    1. 管理者から与えられたパスワードを入力し、*OK*を押す
         <img src="images/nmtui-03.png" width="640">
 
-    1. ``<OK>``、``<Back>``を順に押してメインメニューに戻る
+    1. 接続できたら\<Back\>を 押してメインメニューに戻る
 
     1. Set system hostname を選択する
         <img src="images/nmtui-04.png" width="640">
@@ -71,18 +72,18 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
 
     1. ``<OK>``、``<Quit>``を順に押して設定終了
 
-3. タイムゾーンを日本(Asia/Tokyo)に設定する
+1. タイムゾーンを日本(Asia/Tokyo)に設定する
       ```sh
       $ sudo timedatectl set-timezone Asia/Tokyo
       ```
-4. mDNS (avahi)の設定を行う
+1. mDNS (avahi)の設定を行う
     Jetson nanoにアクセスする際、IPアドレスではなくホスト名でアクセスできるようにする設定です。
     1. エディタを使い、下記の内容のファイル /etc/avahi/services/ssh.service を作成する
 
       ```
       <?xml version="1.0" standalone='no'?>
       <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
-  
+
       <service-group>
         <name replace-wildcards="yes">%h</name>
         <service>
@@ -96,7 +97,48 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
       ```sh
       $ sudo systemctl restart avahi-daemon.service
       ```
-5. Jetbotのプログラムを書き換える
+1. 無線LANアダプタのパワーマネジメント機能をOFFにする
+      > UbuntuベースのLinuxを使ったワンボードマイコンでは、USBタイプの無線LANアダプタを使用した時にパフォーマンスがおおきく損なわれる現象があることが知られています。ここではそれを回避するための設定を行います。
+
+    1. 無線LANアダプタの設定を確認する
+        ```sh
+        $ iwconfig wlan0 | grep Power\ Management
+        Power Management:on
+        ```
+
+        Power Managementがonになっていることを確認してください。既にoffになっている場合は、この項目の作業を実施する必要はありません。
+
+    1. rootユーザになる
+        ```sh
+        $ sudo su -
+        #
+        ```
+
+        パスワードの入力を求められることがあります。 `jetbot` と入力してください。
+
+    1. cronの設定を行う
+        ```sh
+        # echo "* * * * * /sbin/iwconfig wlan0 power off" | crontab
+        # crontab -l
+        * * * * * /sbin/iwconfig wlan0 power off
+        # exit
+        $
+        ```
+
+        Power Managementの設定はシステムによって上書きされることがあるため、1分間隔で更に上書きしてやるという動作を行います。
+
+    1. 動作確認
+
+        1分程度待ってから、下記の通りPower Managementの状態を確認します。
+
+        ```sh
+        $ iwconfig wlan0 | grep Power\ Management
+        Power Management:off
+        ```
+
+        Power Managementがoffになっていれば成功です。onのままになっている場合は、更に1分程度待ってからまた試してみてください。それでもonのままの場合は、上記作業    のどこかに誤りがあると思われます。もう一度内容を確認しながら作業してください。
+
+  1. Jetbotのプログラムを書き換える
 　　1. プログラム一式を入手する
       ```sh
       $ git clone https://github.com/greennote-inc/algyanjetbot.git
@@ -112,14 +154,15 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
         E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)
         E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
         ```
-6. Wi-Fi接続を確認する
+1. Wi-Fi接続を確認する
     1. 作業用PCがJetson nanoと同じWi-Fiに接続していることを確認する
     1. ホスト名でアクセスできることを確認する
       ```sh
       $ ssh jetbot@(自分で設定したホスト名).local
       ```
       * 少し時間が掛かります。しばらく待っても接続できない場合は設定を見直して下さい。
-7. システムをシャットダウンする
+
+1. システムをシャットダウンする
     ```sh
     $ sudo shutdown -h now
     ````
