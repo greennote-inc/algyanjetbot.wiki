@@ -10,10 +10,10 @@
 
 <a href="images/JL01_Basic-Motion.png"><img src="images/JL01_Basic-Motion.png" height="320"></a>
 
-1. ウェブブラウザから **``http://<自分で設定したホスト名>.local:8888``** に接続する
-2. デフォルトのパスワード ``jetbot`` でログインする
+1. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
+2. デフォルトのパスワード **jetbot** でログインする
 3. ``~/Notebooks/basic_motion/`` に移動
-4. [``basic_motion.ipynb``](../../jetbot/blob/master/notebooks/basic_motion/basic_motion.ipynb) ノートブックを開き、指示に従って操作する
+4. [**basic_motion.ipynb**](../../jetbot/blob/master/notebooks/basic_motion/basic_motion.ipynb) ノートブックを開き、指示に従って操作する
     > Jetbotが実際に動きます。十分なスペースを確保してください。
 
 ## Example 2 - 遠隔操作
@@ -42,10 +42,10 @@ In this example we'll drive JetBot remotely, view live streaming video, and save
 <a href="images/JL03a_Data-Collection.png"><img src="images/JL03a_Data-Collection.png" height="320"></a>
 
 1. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
-2. デフォルトのパスワード ``jetbot`` でログインする
-3. メニューから ``Kernel`` -> ``Shutdown All Kernels...`` を選択し、動作中のカーネルを全て終了する
-4. ``~/Notebooks/collision_avoidance/`` に移動する
-5. ``data_collection.ipynb`` ノートブックを開き、指示に従って操作する
+2. デフォルトのパスワード **jetbot** でログインする
+3. メニューから **Kernel** -> **Shutdown All Kernels...** を選択し、動作中のカーネルを全て終了する
+4. **~/Notebooks/collision_avoidance/** に移動する
+5. **data_collection.ipynb** ノートブックを開き、指示に従って操作する
 
 ### Step 2 - ニューラルネットワークの学習
 
@@ -58,15 +58,15 @@ In this example we'll drive JetBot remotely, view live streaming video, and save
 1. Jetbotをシャットダウンし、バッテリーに繋がっている電源ケーブルを取り外す
 2. 5V AC電源アダプタを接続し、Jetbotを起動する
 3. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
-4. デフォルトのパスワード ``jetbot`` でログインする
-5. ``~/collision_avoidance`` に移動する
-6. ``train_model.ipynb`` ノートブックを開き、指示に従って操作する
+4. デフォルトのパスワード **jetbot** でログインする
+5. **~/collision_avoidance** に移動する
+6. **train_model.ipynb** ノートブックを開き、指示に従って操作する
 
 #### 選択肢その2 - 他のGPU付きPC上での学習
 
 1. PyTorchがインストールされており、Juputer Labサーバーが動作しているGPU付きPCに接続する
 2. 衝突回避 [学習用ノートブック](../../jetbot/blob/master/notebooks/collision_avoidance/train_model.ipynb) をこのマシンにアップロードする
-3. ``train_model.ipynb`` ノートブックを開き、指示に従って操作する
+3. **train_model.ipynb** ノートブックを開き、指示に従って操作する
 
 ### Step 3 - JetBot上で実行
 
@@ -74,25 +74,25 @@ In this example we'll drive JetBot remotely, view live streaming video, and save
 
 1. Jetbotをバッテリーに接続し、起動する
 2. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
-3. デフォルトのパスワード ``jetbot`` でログインする
-4. メニューから ``Kernel`` -> ``Shutdown All Kernels...`` を選択し、動作中のカーネルを全て終了する
-5. ``~/Notebooks/collision_avoidance`` に移動する
-6. ``live_demo.ipynb`` ノートブックを開き、指示に従って操作する
+3. デフォルトのパスワード **jetbot** でログインする
+4. メニューから **Kernel** -> **Shutdown All Kernels...** を選択し、動作中のカーネルを全て終了する
+5. **~/Notebooks/collision_avoidance** に移動する
+6. **live_demo.ipynb** ノートブックを開き、指示に従って操作する
     > Jetbotの周辺に十分な動作スペースを確保し、慎重に作業を進めてください。
 
 ## Example 4 - 物体追従
 
-この事例では ``人`` 、``カップ`` 、``イヌ`` などを検出することができる学習済モデルを利用し、Jetbotにこれらの物体を追跡させます。これを実行している間、Jetbotは上記の衝突回避を同時に実行し、、自らの安全を保っています。
+この事例では **人** 、**カップ** 、**イヌ** などを検出することができる学習済モデルを利用し、Jetbotにこれらの物体を追跡させます。これを実行している間、Jetbotは上記の衝突回避を同時に実行し、、自らの安全を保っています。
 
 <a href="images/JL04_Object-Following.png"><img src="images/JL04_Object-Following.png" height="320"></a>
 
 1. ウェブブラウザから ``http://<自分で設定したホスト名>.local:8888`` に接続する
-2. デフォルトのパスワード ``jetbot`` でログインする
-3. メニューから ``Kernel`` -> ``Shutdown All Kernels...`` を選択し、動作中のカーネルを全て終了する
-4. ``~/Notebooks/object_following`` に移動する
+2. デフォルトのパスワード **jetbot** でログインする
+3. メニューから **Kernel** -> **Shutdown All Kernels...** を選択し、動作中のカーネルを全て終了する
+4. **~/Notebooks/object_following** に移動する
 5. 学習済モデル [ssd_mobilenet_v2_coco.engine](https://drive.google.com/open?id=1RnNBHPDphIOWwHCSfeMCWQ7XN3w3tKFD) をこのフォルダにアップロードする
-    > Example 3で利用した衝突回避モデルが ``~/Notebooks/collision_avoidance``　に置かれていることも確認してください
-6. ``live_demo.ipynb`` ノートブックを開き、指示に従って操作する
+    > Example 3で利用した衝突回避モデルが **~/Notebooks/collision_avoidance**　に置かれていることも確認してください
+6. **live_demo.ipynb** ノートブックを開き、指示に従って操作する
     > Jetbotの周辺に十分な動作スペースを確保し、慎重に作業を進めてください。
 
 ## 次に
@@ -101,7 +101,7 @@ Jetbotをもっと賢くしましょう。
 
 * 衝突回避用のデータをもっとたくさん集める
 * 他のニューラルネットワークアーキテクチャを試してみる ( [torchvision](https://pytorch.org/docs/stable/torchvision/models.html) に多くの事例があります！)
-* 衝突回避を利用して別のタスクを実行する（例えば ``ネコがいる`` / ``ネコがいない``を見分け、``ネコがいる`` 場合は ``駆け出す`` など）
+* 衝突回避を利用して別のタスクを実行する（例えば **ネコがいる** / **ネコがいない** を見分け、**ネコがいる** 場合は **駆け出す** など）
 
 まったく新しい何かを造り出しましょう！
 
