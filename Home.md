@@ -11,12 +11,14 @@ ALGYAN Jetbot AI学習キット（通称 ALGYAN Jetbot）の情報を集めたWi
 
 > まず最初に [Getting Started with Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit) を読んでおくと良いでしょう。Jetson nanoの標準的な使い方を知ることができます。
 
+時間に余裕があれば、[紹介動画](https://bit.ly/GreennoTube)を見ておくことをお勧めします。
+
 下記の手順に従ってALGYANオリジナルJetbotを準備してください。
 
 1. ALGYANオリジナルJetbot Kitを [入手する](https://jetbot.algyan.biz)
 2. キットの[組み立て](hardware-setup)
 3. ソフトウェアの[セットアップ](software-setup)
-4. [事例](examples)を試してみる
+4. [事例集](examples)を試してみる
 
 ### ALGYAN Jetbotとの関わり方
 
