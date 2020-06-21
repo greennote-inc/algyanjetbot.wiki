@@ -4,13 +4,11 @@
 
 ## Step 1 - JetbotイメージファイルをマイクロSDカードに書き込む
 
-ALGYANオリジナルJetbotで使用するマイクロSDカードは本家と同じものです。
+ALGYANオリジナルJetbotで使用するマイクロSDカードは本家と同じものです。マイクロSDカードは最低32GB、できれば64GB以上の容量のものをお勧めします。低速のものでも動作すると思われますが、予算が許すかぎり高速なものを利用する方が動作が安定するかもしれません。
 
 1. JetBot SD card image 拡張用 [jetbot_image_v0p3p2.zip](https://drive.google.com/open?id=1GF2D814hkViwluZ5SgNKW56cQu_5Ekt5) をダウンロード
 
-    > 2020年3月時点での最新版 [jetbot_image_v0p4p0.zip](https://drive.google.com/open?id=1G5nw0o3Q6E08xZM99ZfzQAe7-qAXxzHN) での動作は現在確認中です。特別な事情がない限り、まだ使用しないでください。
-
-    > 拡張用イメージは32GB以上のマイクロSDカードであれば動作するはずです。問題がある場合は [63GB版](https://drive.google.com/open?id=154LYkrFiBHFVV2kLTjRSwdV_vbZNdpxH) または [64GB版](https://drive.google.com/open?id=1RgQ99QOqhcNxivSNJpetXdoOCqUWAWH_) イメージを利用してみてください。
+    > 2020年3月時点での最新版  **jetbot_image_v0p4p0.zip** での動作は保証しません。NVIDIA公式から「[required for B01 revision of Jetson Nano Developer Kit（当社訳：Jetson Nano開発キットのバージョンB01が必要です）](https://github.com/NVIDIA-AI-IOT/jetbot/releases/tag/v0.4.0)」とのアナウンスが出ているためです。現状、当社キットのユーザ様の大半がバージョンA01をお使いです。
 
 2. マイクロSDカードを作業用PCに挿入する
 3. [Etcher](https://www.balena.io/etcher/)などを使って``jetbot_image_v0p3p0.zip``に含まれるイメージをマイクロSDカードに書き込む
@@ -33,6 +31,7 @@ ALGYANオリジナルJetbotで使用するマイクロSDカードは本家と同
 Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的なネットワーク接続を行うことができます。PCからは固定アドレス 192.168.55.1 でJetson nanoにアクセスすることができます。
 
 1. SSHクライアントでJetson nanoに接続し、user ``jetbot`` 、password ``jetbot``でログインする
+
     ```sh
     $ ssh jetbot@192.168.55.1
     ```
@@ -47,6 +46,7 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
       ```
 
 1. nmtuiコマンドを使ってネットワーク接続の設定を行う
+
     ```sh
     $ sudo nmtui
     ```
@@ -73,14 +73,16 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
     1. ``<OK>``、``<Quit>``を順に押して設定終了
 
 1. タイムゾーンを日本(Asia/Tokyo)に設定する
+
       ```sh
       $ sudo timedatectl set-timezone Asia/Tokyo
       ```
+
 1. mDNS (avahi)の設定を行う
     Jetson nanoにアクセスする際、IPアドレスではなくホスト名でアクセスできるようにする設定です。
     1. エディタを使い、下記の内容のファイル /etc/avahi/services/ssh.service を作成する
 
-      ```
+      ```xml
       <?xml version="1.0" standalone='no'?>
       <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
 
@@ -93,14 +95,17 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
       </service-group>
       ```
 
-    2. 設定ファイルを有効にする
+    1. 設定ファイルを有効にする
+
       ```sh
       $ sudo systemctl restart avahi-daemon.service
       ```
+
 1. 無線LANアダプタのパワーマネジメント機能をOFFにする
       > UbuntuベースのLinuxを使ったワンボードマイコンでは、USBタイプの無線LANアダプタを使用した時にパフォーマンスがおおきく損なわれる現象があることが知られています。ここではそれを回避するための設定を行います。
 
     1. 無線LANアダプタの設定を確認する
+
         ```sh
         $ iwconfig wlan0 | grep Power\ Management
         Power Management:on
@@ -109,6 +114,7 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
         Power Managementがonになっていることを確認してください。既にoffになっている場合は、この項目の作業を実施する必要はありません。
 
     1. rootユーザになる
+
         ```sh
         $ sudo su -
         #
@@ -117,6 +123,7 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
         パスワードの入力を求められることがあります。 `jetbot` と入力してください。
 
     1. cronの設定を行う
+
         ```sh
         # echo "* * * * * /sbin/iwconfig wlan0 power off" | crontab
         # crontab -l
@@ -138,8 +145,9 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
 
         Power Managementがoffになっていれば成功です。onのままになっている場合は、更に1分程度待ってからまた試してみてください。それでもonのままの場合は、上記作業    のどこかに誤りがあると思われます。もう一度内容を確認しながら作業してください。
 
-  1. Jetbotのプログラムを書き換える
+1. Jetbotのプログラムを書き換える
 　　1. プログラム一式を入手する
+
       ```sh
       $ git clone https://github.com/greennote-inc/algyanjetbot.git
       $ cd algyanjetbot
@@ -149,20 +157,27 @@ Jetson nanoはマイクロUSB端子にPCを接続することで、簡易的な�
       $ cd patch
       $ sudo patch /usr/local/lib/python3.6/dist-packages/Adafruit_MotorHAT-1.4.0-py3.6.egg/Adafruit_MotorHAT/Adafruit_MotorHAT_Motors.py Adafruit_MotorHAT_Motors.patch
       ```
-      * `sudo apt-get install rsync` の際に下記のようなエラーがでた場合はJetson nanoの自動アップデート中なので、しばらく待ってから再度実行する。
-        ```
+
+      * `sudo apt-get install rsync` の際に下記のようなエラーがでた場合はJetson nanoの自動アップデートが行われています。Step 3の2.自動アップデートOFFの処理ができていないものと思われます。しばらく待ってから再度実行してください。ただし回線状況によっては非常に時間が掛かる可能性がありますので、いったん再起動しても構いません。その際は自動アップデートOFFの処理を完了してから再起動するようにしてください。
+
+        ```sh
+        $ sudo apt-get install rsync
         E: Could not get lock /var/lib/dpkg/lock-frontend - open (11: Resource temporarily unavailable)
         E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
         ```
+
 1. Wi-Fi接続を確認する
     1. 作業用PCがJetson nanoと同じWi-Fiに接続していることを確認する
     1. ホスト名でアクセスできることを確認する
+
       ```sh
       $ ssh jetbot@(自分で設定したホスト名).local
       ```
+
       * 少し時間が掛かります。しばらく待っても接続できない場合は設定を見直して下さい。
 
 1. システムをシャットダウンする
+
     ```sh
     $ sudo shutdown -h now
     ````
@@ -193,7 +208,9 @@ ALGYAN Jetbotで使用している電源系の供給能力には限りがあり�
     ```bash
     sudo nvpmodel -m1
     ```
+
 5. 正しく5Wモードに設定されたことを確認する
+
     ```bash
     sudo nvpmodel -q
     ```
